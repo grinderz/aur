@@ -17,18 +17,27 @@ One directory per package, with the `.SRCINFO` makepkg generates.
 
 Build and install one with yay, which pulls the dependencies from the
 repositories and the AUR and installs makedepends (sassc for the theme)
-on the way. `-B` alone only builds and leaves the package next to the
-PKGBUILD; `-i` installs it too:
+on the way. `-B` alone only builds; `-i` installs the package too:
 
     yay -Bi ~/src/personal/aur/<package>
 
-The dotfiles' fish has `aur <package>` for the same, with completion
-over the directories here.
+The dotfiles' fish has `aur -S <package>` for the same (a bare
+`aur <package>` works too), with completion over the directories here.
+
+Nothing is left in this checkout by a build. The dotfiles install a
+user-level `~/.config/pacman/makepkg.conf` that, for a build started
+anywhere under this repository, sends makepkg's work to
+`~/.cache/makepkg`: the upstream clone to `sources/` (`SRCDEST`), the
+build tree to `build/` (`BUILDDIR`), the package to `packages/`
+(`PKGDEST`). `yay -Sc` does not know that directory; `aur -Sc` cleans it
+the same way, keeping the upstream clones the PKGBUILDs here still name.
+Without the file makepkg leaves `src/`, `pkg/`, the clone and the package
+next to the PKGBUILD; `.gitignore` covers them.
 
 yay treats the directory as a git checkout and runs `git reset --hard
-HEAD` in it before building, so the repository needs at least one
-commit; the build leaves `src/`, `pkg/`, the upstream clone and the
-package next to the PKGBUILD, all ignored.
+HEAD` in it before building, so the repository needs at least one commit
+— and every uncommitted change to a tracked file here is gone the moment
+a build starts: commit before building.
 
 Nothing tracks updates. To bump a `-git` package: `yay -Bi` again — the
 `pkgver()` function takes the revision from the fresh clone; then copy
