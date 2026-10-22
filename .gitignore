@@ -1,5 +1,16 @@
-# a package directory holds only PKGBUILD and .SRCINFO; makepkg's src/,
-# pkg/, the upstream clone and the built package are all work products
+# whitelist: the repository holds its README, this file and, per package
+# directory, the PKGBUILD, its metadata, the nvchecker config and the
+# small files a PKGBUILD names as local sources; makepkg's work (src/,
+# pkg/, the upstream clone, the built package, logs) is never admitted
+*
+!.gitignore
+!README.md
+!*/
+!*/PKGBUILD
+!*/.SRCINFO
+!*/.nvchecker.toml
+!*/*.desktop
+!*/*.svg
+!*/*.install
+!*/*.patch
 */*/
-*/*.pkg.tar.*
-*/*.log

@@ -39,9 +39,16 @@ HEAD` in it before building, so the repository needs at least one commit
 — and every uncommitted change to a tracked file here is gone the moment
 a build starts: commit before building.
 
-Nothing tracks updates. To bump a `-git` package: `yay -Bi` again — the
-`pkgver()` function takes the revision from the fresh clone; then copy
-the version it printed into `pkgver=` in the PKGBUILD and regenerate the
-metadata so the two agree:
+Each package directory has a `.nvchecker.toml` that reports the upstream
+version the way `pkgver=` spells it; for a `-git` package that is
+`r<count>.<sha>` computed from the clone makepkg keeps in
+`~/.cache/makepkg/sources`, so it needs one build first. Run it in the
+package directory and compare with the PKGBUILD:
+
+    nvchecker -c .nvchecker.toml --logger json | jq -r .version
+
+(`pkgctl version check` refuses `cmd` sources, so it is nvchecker itself
+here.) To bump: put that version into `pkgver=`, regenerate the
+metadata so the two agree, then build:
 
     makepkg --printsrcinfo > .SRCINFO
