@@ -1,0 +1,6 @@
+# a -git package: pkgver() is r<commit count>.<short sha> of the upstream
+# clone, so the check computes the same from makepkg's clone of it
+# (SRCDEST in ~/.config/pacman/makepkg.conf), which a first build leaves there
+[tokyonight-gtk-theme-storm-git]
+source = "cmd"
+cmd = "d=${XDG_CACHE_HOME:-$HOME/.cache}/makepkg/sources/Tokyo-Night-GTK-Theme && git -C \"$d\" fetch -q origin master && printf 'r%s.%s' \"$(git -C \"$d\" rev-list --count FETCH_HEAD)\" \"$(git -C \"$d\" rev-parse --short FETCH_HEAD)\""
