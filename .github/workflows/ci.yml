@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check shell syntax and package metadata
+        run: |
+          for file in */PKGBUILD; do
+            bash -n "$file"
+            dir=${file%/*}
+            grep -Fxq "pkgbase = $dir" "$dir/.SRCINFO"
+          done
