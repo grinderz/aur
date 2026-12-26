@@ -1,4 +1,4 @@
-# whitelist: the repository holds its README, this file and, per package
+# whitelist: the repository holds its README, CI, this file and, per package
 # directory, the PKGBUILD, its metadata, the nvchecker config and the
 # small files a PKGBUILD names as local sources; makepkg's work (src/,
 # pkg/, the upstream clone, the built package, logs) is never admitted
@@ -14,3 +14,6 @@
 !*/*.install
 !*/*.patch
 */*/
+!.github/workflows/
+!.github/workflows/ci.yml
+!/renovate.json
